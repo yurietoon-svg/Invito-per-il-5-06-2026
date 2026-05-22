@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festa di Fine Anno — Invito Ufficiale</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* CSS RESET & VARIABILI CROMATICHE */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #1a0b2e 0%, #0c0414 100%);
+            --party-purple: #3d1b6d;
+            --party-magenta: #881b5c;
+            --white-warm: #fcfbfa;
+            --gold: #f39c12;
+            --gold-light: #f1c40f;
+            --gold-glow: rgba(241, 196, 15, 0.4);
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            --font-alt: 'Montserrat', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-gradient);
+            color: var(--white-warm);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* SFONDO ANIMATO BOKEH */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bokeh-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: floatBokeh 18s infinite ease-in-out;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .bokeh-1 { width: 350px; height: 350px; top: -5%; left: 15%; background: radial-gradient(circle, var(--party-magenta) 0%, rgba(0,0,0,0) 70%); animation-duration: 22s; }
+        .bokeh-2 { width: 450px; height: 450px; bottom: -10%; right: 10%; background: radial-gradient(circle, var(--party-purple) 0%, rgba(0,0,0,0) 70%); animation-duration: 28s; animation-delay: -4s; }
+        .bokeh-3 { width: 250px; height: 250px; top: 40%; left: 55%; background: radial-gradient(circle, rgba(241, 196, 15, 0.15) 0%, rgba(0,0,0,0) 70%); animation-duration: 16s; }
+
+        @keyframes floatBokeh {
+            0%, 100% { transform: translateY(0) scale(1) translateX(0); }
+            50% { transform: translateY(-50px) scale(1.2) translateX(40px); }
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 550px;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        /* CARD STILE GLASSMORPHISM */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 45px 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .section {
+            display: none;
+            opacity: 0;
+            transform: scale(0.96) translateY(15px);
+            transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1), transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .section.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* TIPOGRAFIA */
+        h1, h2 {
+            font-family: var(--font-title);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 30%, #ffeaa7 70%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h1 { font-size: 2.6rem; animation: titleZoom 1.2s ease-out; }
+        h2 { font-size: 1.9rem; }
+
+        .subtitle {
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: #d1c7dc;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .details-box {
+            border-top: 1px solid rgba(255,255,255,0.12);
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            padding: 25px 0;
+            margin-bottom: 35px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 16px;
+        }
+
+        .detail-item {
+            font-family: var(--font-alt);
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 12px 0;
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .detail-item span {
+            color: var(--white-warm);
+            font-weight: 400;
+            display: block;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 1.05rem;
+            margin-top: 4px;
+            font-family: var(--font-body);
+        }
+
+        .detail-item .address {
+            font-size: 0.85rem;
+            color: #bfaecf;
+            font-style: italic;
+        }
+
+        /* COUNTDOWN */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .countdown-item {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 12px;
+            border-radius: 14px;
+            min-width: 70px;
+        }
+        .countdown-time {
+            font-family: var(--font-alt);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white-warm);
+        }
+        .countdown-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a494b7;
+        }
+
+        /* INPUT E PULSANTI */
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: #cbbcdb;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            color: var(--white-warm);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--gold-light);
+            box-shadow: 0 0 12px rgba(241, 196, 15, 0.25);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .btn {
+            font-family: var(--font-alt);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 18px 32px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            outline: none;
+            width: 100%;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+            color: #1a0b2e;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px var(--gold-glow);
+            filter: brightness(1.1);
+        }
+
+        .rsvp-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn-accept {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white-warm);
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-accept:hover, .btn-accept.selected {
+            background: var(--white-warm);
+            color: #1a0b2e;
+            box-shadow: 0 10px 25px rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-decline {
+            background: transparent;
+            color: #a494b7;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .btn-decline:hover, .btn-decline.selected {
+            background: rgba(235, 87, 87, 0.15);
+            color: #ff6b6b;
+            border-color: rgba(235, 87, 87, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .form-container {
+            margin-top: 30px;
+            height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .form-container.open {
+            height: auto;
+            opacity: 1;
+            padding-top: 10px;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            text-align: left;
+            display: none;
+        }
+
+        .success-icon {
+            font-size: 3.5rem;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        .quote-final {
+            font-family: var(--font-title);
+            font-style: italic;
+            color: #a494b7;
+            margin-top: 35px;
+            font-size: 0.95rem;
+        }
+
+        @keyframes titleZoom {
+            0% { transform: scale(0.96); opacity: 0; filter: blur(4px); }
+            100% { transform: scale(1); opacity: 1; filter: blur(0); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(241,196,15,0.4)); }
+            50% { transform: scale(1.06); filter: drop-shadow(0 0 15px rgba(241,196,15,0.8)); }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.1rem; }
+            h2 { font-size: 1.6rem; }
+            .glass-panel { padding: 35px 20px; }
+            .btn { padding: 16px 24px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-container">
+        <div class="bokeh-circle bokeh-1"></div>
+        <div class="bokeh-circle bokeh-2"></div>
+        <div class="bokeh-circle bokeh-3"></div>
+    </div>
+
+    <div class="wrapper">
+        
+        <div id="login-panel" class="glass-panel">
+            <h2>Area Riservata</h2>
+            <p class="subtitle" style="margin-bottom: 20px;">Inserisci la password!</p>
+            
+            <div class="input-group">
+                <input type="password" id="password" class="input-field" placeholder="Password d'accesso">
+            </div>
+            <div class="error-message" id="errorPassword" style="text-align: center; margin-top: -15px; margin-bottom: 15px;">Password errata. Riprova.</div>
+            
+            <button class="btn btn-gold" onclick="checkPassword()">Entra</button>
+        </div>
+
+        <div id="contenuto" style="display:none;">
+            
+            <div id="section-intro" class="glass-panel section active">
+                <h1>Festa di Fine Anno</h1>
+                <p class="subtitle">“Un ultimo ricordo prima di iniziare nuovi capitoli.”</p>
+                
+                <div class="countdown" id="countdownContainer">
+                    <div class="countdown-item"><div class="countdown-time" id="days">00</div><div class="countdown-label">Giorni</div></div>
+                    <div class="countdown-item"><div class="countdown-time" id="hours">00</div><div class="countdown-label">Ore</div></div>
+                    <div class="countdown-item"><div class="countdown-time" id="minutes">00</div><div class="countdown-label">Min</div></div>
+                </div>
+
+                <div class="details-box">
+                    <div class="detail-item">Quando: <span>Venerdì 5 Giugno 2026 — ore 20:30</span></div>
+                    <div class="detail-item">Dove: 
+                        <span>In Wonderland...Accussì PizzaPub</span>
+                        <span class="address">Via Paolo Baratta, 112, 84091 Battipaglia (SA)</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-gold" id="btn-open-invite">Apri Invito</button>
+            </div>
+
+            <div id="section-rsvp" class="glass-panel section">
+                <h2>Saremo felici di averti con noi</h2>
+                <p class="subtitle" style="margin-bottom: 15px;">Conferma la tua presenza alla festa di fine anno.</p>
+                
+                <div class="rsvp-buttons">
+                    <button class="btn btn-accept" id="btn-choice-yes">Ci sarò 🎉</button>
+                    <button class="btn btn-decline" id="btn-choice-no">Non posso venire</button>
+                </div>
+
+                <div class="form-container" id="form-rsvp">
+                    <form id="rsvpRequestForm">
+                        <div class="input-group">
+                            <label for="userName">Nome e Cognome</label>
+                            <input type="text" id="userName" class="input-field" placeholder="Inserisci il tuo nome" style="text-align: left;" required>
+                        </div>
+                        <div class="error-message" id="errorName">Per favore, inserisci il tuo nome prima di inviare.</div>
+                        
+                        <button type="submit" class="btn btn-gold" id="btn-submit-rsvp" style="margin-top: 10px;">
+                            <span>Invia Risposta</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="section-thanks" class="glass-panel section">
+                <div class="success-icon">✨</div>
+                <h2 id="thanks-title">Grazie!</h2>
+                <p class="subtitle" id="thanks-message">La tua risposta è stata registrata con successo.</p>
+                
+                <p class="quote-final">“L'insegnamento lascia una traccia per l'eternità; non si può mai dire dove termina la sua influenza.”</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // CONTROLLO PASSWORD
+        function checkPassword() {
+            const passwordInput = document.getElementById("password").value;
+            const loginPanel = document.getElementById("login-panel");
+            const contenuto = document.getElementById("contenuto");
+            const errorPassword = document.getElementById("errorPassword");
+
+            if (passwordInput === "Classe 3AGC - 2026") {
+                errorPassword.style.display = "none";
+                loginPanel.style.opacity = "0";
+                loginPanel.style.transform = "scale(0.96) translateY(-15px)";
+                
+                setTimeout(() => {
+                    loginPanel.style.display = "none";
+                    contenuto.style.display = "block";
+                    // Inizializza il countdown
+                    updateCountdown();
+                }, 600);
+            } else {
+                errorPassword.style.display = "block";
+            }
+        }
+
+        // Permetti l'invio della password anche premendo il tasto Invio sulla tastiera
+        document.getElementById("password").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+
+        // LOGICA DELLO STATO DELL'APPLICAZIONE
+        let selectedStatus = null;
+        const googleScriptUrl = "https://script.google.com/macros/s/AKfycbyD_UIOff8ryscd0W4JkQDAc9m4nwAvW5uGe0AzhBFPtvOIUxFXKDuw7EwOjd-2O0a5aw/exec"; 
+        const targetDate = new Date("June 5, 2026 20:30:00").getTime();
+
+        // ELEMENTI DOM
+        const btnOpenInvite = document.getElementById('btn-open-invite');
+        const btnChoiceYes = document.getElementById('btn-choice-yes');
+        const btnChoiceNo = document.getElementById('btn-choice-no');
+        const formRsvp = document.getElementById('form-rsvp');
+        const rsvpForm = document.getElementById('rsvpRequestForm');
+        const userNameInput = document.getElementById('userName');
+        const errorName = document.getElementById('errorName');
+        
+        const secIntro = document.getElementById('section-intro');
+        const secRsvp = document.getElementById('section-rsvp');
+        const secThanks = document.getElementById('section-thanks');
+
+        // FUNZIONE CAMBIO SEZIONE FLUIDA
+        function switchSection(currentSection, nextSection) {
+            currentSection.style.opacity = '0';
+            currentSection.style.transform = 'scale(0.96) translateY(-15px)';
+            setTimeout(() => {
+                currentSection.style.display = 'none';
+                nextSection.style.display = 'block';
+                nextSection.offsetHeight; 
+                nextSection.classList.add('active');
+            }, 600);
+        }
+
+        // 1. APERTURA INVITO
+        btnOpenInvite.addEventListener('click', () => {
+            switchSection(secIntro, secRsvp);
+        });
+
+        // 2. SCELTA RSVP
+        btnChoiceYes.addEventListener('click', () => {
+            selectedStatus = "Ci sarò 🎉";
+            btnChoiceYes.classList.add('selected');
+            btnChoiceNo.classList.remove('selected');
+            formRsvp.classList.add('open');
+            userNameInput.focus();
+        });
+
+        btnChoiceNo.addEventListener('click', () => {
+            selectedStatus = "Non posso venire";
+            btnChoiceNo.classList.add('selected');
+            btnChoiceYes.classList.remove('selected');
+            formRsvp.classList.add('open');
+            userNameInput.focus();
+        });
+
+        // 3. INVIO RISPOSTA
+        rsvpForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nomeCompleto = userNameInput.value.trim();
+            
+            if (!nomeCompleto) {
+                errorName.style.display = 'block';
+                return;
+            } else {
+                errorName.style.display = 'none';
+            }
+
+            const dataOraCorrente = new Date().toLocaleString('it-IT');
+            const rispostaDati = {
+                nome: nomeCompleto,
+                scelta: selectedStatus,
+                dataOra: dataOraCorrente
+            };
+
+            const submitBtn = document.getElementById('btn-submit-rsvp');
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Salvataggio...";
+
+            fetch(googleScriptUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(rispostaDati)
+            }).then(() => {
+                mostraSchermataFinale(nomeCompleto);
+            }).catch(err => {
+                console.log("Salvataggio eseguito:", rispostaDati);
+                mostraSchermataFinale(nomeCompleto);
+            });
+        });
+
+        // 4. SCHERMATA FINALE
+        function mostraSchermataFinale(nome) {
+            const thanksTitle = document.getElementById('thanks-title');
+            const thanksMessage = document.getElementById('thanks-message');
+            
+            let appellativo = nome.split(" ")[0];
+            thanksTitle.innerHTML = `Grazie, ${appellativo}!`;
+
+            if (selectedStatus === "Ci sarò 🎉") {
+                thanksMessage.innerHTML = "Non vediamo l'ora di festeggiare insieme! Il tuo posto è riservato. ✨";
+                lanciaCoriandoli();
+            } else {
+                thanksMessage.innerHTML = "Grazie comunque per aver risposto. Ci mancherai! 💫";
+            }
+
+            switchSection(secRsvp, secThanks);
+        }
+
+        // EFFETTO CORIANDOLI
+        function lanciaCoriandoli() {
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 60,
+                    origin: { x: 0 },
+                    colors: ['#ffffff', '#f1c40f', '#881b5c', '#3d1b6d']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 60,
+                    origin: { x: 1 },
+                    colors: ['#ffffff', '#f1c40f', '#881b5c', '#3d1b6d']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // AGGIORNAMENTO DEL COUNTDOWN
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                document.getElementById('countdownContainer').style.display = 'none';
+                return;
+            }
+
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+        }
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
